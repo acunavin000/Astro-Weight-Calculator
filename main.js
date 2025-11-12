@@ -1,4 +1,6 @@
-// creates variable named planet and has all planet info in it
+// Wait for the page to fully load and then run the code
+document.addEventListener('DOMContentLoaded', function() {
+
 var planets = [ 
     ['Pluto', 0.06], 
     ['Neptune', 1.148], 
@@ -13,7 +15,7 @@ var planets = [
     ['Sun', 27.9] 
 ];
 
-//creates the dropdow for the planets 
+//creates the dropdown for the planets 
 var dropdown = document.getElementById("planets");
 
 //reverses the dropdown so it starts with Sun and adds the planets to dropdown
@@ -26,7 +28,6 @@ planets.reverse().forEach(function(planet) {
 
 //calculates your new weight on selected planet
 function calculateWeight(weight, planetName) { 
-                                                 
     var newWeight;
     planets.forEach(function(planet){
         if (planet[0] === planetName){
@@ -35,9 +36,9 @@ function calculateWeight(weight, planetName) {
     }); 
     return newWeight;
 } 
+
 //creates the function for when the calculate button is clicked
 function handleClickEvent(e) {
-                                                 
     var userWeight = parseFloat(document.getElementById("user-weight").value);
     if (isNaN(userWeight)){
         document.getElementById("output").innerText = "Please enter a valid number for weight.";
@@ -45,16 +46,70 @@ function handleClickEvent(e) {
     }
                                                 
     var planetName = document.getElementById("planets").value;
-                                                 
     var result = calculateWeight(userWeight, planetName);
+    console.log("🚀 ~ handleClickEvent ~ result:", result)
+    
+    // DEBUG: Log the values to console
+   // console.log("User Weight:", userWeight);
+   // console.log("Result Weight:", result);
+   // console.log("Is heavier?", result > userWeight);
                                                  
-// creates string showing the message
-  let message = `If you were on ${planetName}, you would weigh ${result.toFixed(2)}lbs!`;
+    // creates string showing the message
+    let message = `If you were on ${planetName}, you would weigh ${result.toFixed(2)}lbs!`;
     document.getElementById("output").innerText = message;
+    
+    // Get both images
+    var floatImage = document.getElementById("float");
+    var heavyImage = document.getElementById("heavy");
+    var sameImage = document.getElementById("same");
+    
+    // Check if images exist
+   // if (!floatImage) {
+   //     console.error("Cannot find element with id='float'");
+   //     return;
+   // }
+   // if (!heavyImage) {
+   //     console.error("Cannot find element with id='heavy'");
+   //     return;
+   // }
+   // if (!sameImage) {
+   //     console.error("Cannot find element with id='same'");
+   //     return;
+   // }
+    
+    // Add bobble animation if new weight is LESS than original (lighter - float)
+if (result < userWeight) {
+        floatImage.style.display = "block";
+        floatImage.classList.add("bobble");
+        heavyImage.style.display = "none";
+        heavyImage.classList.remove("crushed");
+        sameImage.style.display = "none";
+        sameImage.classList.remove("same-weight");
+    } 
+    // Add animation if new weight is MORE than original (heavier - crushed)
+    else if (result > userWeight) {
+        heavyImage.style.display = "block";
+        heavyImage.classList.add("crushed");
+        floatImage.style.display = "none";
+        floatImage.classList.remove("bobble");
+        sameImage.style.display = "none";
+        sameImage.classList.remove("same-weight");
+    }
+    // If weight is the same, hide both
+    else {
+        sameImage.classList.add("same-weight");
+        sameImage.style.display = "block";
+        floatImage.style.display = "none";
+        heavyImage.style.display = "none";
+        floatImage.classList.remove("bobble");
+        heavyImage.classList.remove("crushed");
+    }
 }
 
-                                                
-    document.getElementById("calculate-button").onclick = handleClickEvent;
+
+document.getElementById("calculate-button").onclick = handleClickEvent;
+
+}); // End of DOMContentLoaded
     
     
     
